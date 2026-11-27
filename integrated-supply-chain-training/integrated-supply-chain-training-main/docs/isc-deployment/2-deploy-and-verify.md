@@ -46,7 +46,7 @@ Counts below are for this release of the training repo — if they don't match, 
 |---|---|
 | Spaces | 9 |
 | Data models | 8 (5 built domain models, `AssetMaintenance`, `isc_typed_model`, `IscPlatform`) |
-| Transformations | 32 |
+| Transformations | 33 |
 | Functions | 1 (`fn_btp_hierarchy`), **Ready** (this can take a few minutes after the deploy ends) |
 | Workflows | 2 — `wf_btp_hierarchy_path` and the demo-only `wf_btp_energy_bridge_data` (see [Functions and workflows](../isc-architecture/functions-and-workflows.md)) |
 | Workflow triggers | 3 created, none skipped — one each for `BusinessUnits`, `GeoLocations`, `StorageLocations` |

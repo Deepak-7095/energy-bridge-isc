@@ -1,7 +1,7 @@
 workflowExternalId: wf_btp_energy_bridge_data
 version: '1'
 workflowDefinition:
-  description: Runs 32 transformations in dependency order to populate the isc_core domain data models
+  description: Runs 33 transformations in dependency order to populate the isc_core domain data models
     from {{ btpSeedDbName }} RAW tables (nodes first, then edges).
   tasks:
   - externalId: task_functional_asset_visualizable
@@ -51,6 +51,18 @@ workflowDefinition:
     parameters:
       transformation:
         externalId: tr_btp_energy_bridge_business_hierarchy
+        concurrencyPolicy: fail
+        useTransformationCredentials: false
+    retries: 3
+    timeout: 3600
+    onFailure: abortWorkflow
+    dependsOn:
+    - externalId: task_declared_types
+  - externalId: task_product_hierarchy
+    type: transformation
+    parameters:
+      transformation:
+        externalId: tr_btp_energy_bridge_product_hierarchy
         concurrencyPolicy: fail
         useTransformationCredentials: false
     retries: 3

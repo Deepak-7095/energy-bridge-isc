@@ -26,11 +26,11 @@ The seed workflow, its RAW tables, and its transformations ship in the `isc_seed
 
 ## What it does
 
-It runs 32 transformations against 29 RAW seed tables plus an inline `DeclaredTypes` catalog. These aren't a strict front-to-back sequence — they run as a dependency graph, with a handful of root tasks (`DeclaredTypes`, both `FunctionalAsset` enrichment tasks, `Supplier`, `MasterNotification`) starting immediately and everything else building outward from there (hierarchies, then materials, work orders, shipments, purchase orders, and their relationships). Once the hierarchy nodes land, the `wf_btp_hierarchy_path` triggers fire separately to sync `root`/`path` on them — see [Functions and workflows](../isc-architecture/functions-and-workflows.md).
+It runs 33 transformations against 30 RAW seed tables plus an inline `DeclaredTypes` catalog. These aren't a strict front-to-back sequence — they run as a dependency graph, with a handful of root tasks (`DeclaredTypes`, both `FunctionalAsset` enrichment tasks, `Supplier`, `MasterNotification`) starting immediately and everything else building outward from there (hierarchies, then materials, work orders, shipments, purchase orders, and their relationships). Once the hierarchy nodes land, the `wf_btp_hierarchy_path` triggers fire separately to sync `root`/`path` on them — see [Functions and workflows](../isc-architecture/functions-and-workflows.md).
 
 ## What the demo graph contains
 
-29 RAW seed tables covering the built domains (Organizational Foundation, Material Management, Asset Maintenance, Sourcing & Procurement, Shipment & Delivery, Planning & Forecasting) — small enough to explore by hand.The Atlas agents' sample questions rely on this data.
+30 RAW seed tables covering the built domains (Organizational Foundation, Material Management, Asset Maintenance, Sourcing & Procurement, Shipment & Delivery, Planning & Forecasting) — small enough to explore by hand.The Atlas agents' sample questions rely on this data.
 
 ## Check it worked
 
