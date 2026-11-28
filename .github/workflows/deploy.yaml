@@ -43,6 +43,12 @@ jobs:
       IDP_WF_HIERARCHY_PATH_TRIGGER_SECRET: ${{ secrets.IDP_WF_HIERARCHY_PATH_TRIGGER_SECRET }}
     steps:
       - uses: actions/checkout@v4
+      - name: Check deployment credentials
+        run: |
+          if [ -z "$IDP_CLIENT_ID" ] || [ -z "$IDP_CLIENT_SECRET" ]; then
+            echo "::error::Missing IDP_CLIENT_ID or IDP_CLIENT_SECRET. Configure the IDP_CLIENT_ID repository variable and IDP_CLIENT_SECRET repository secret in Settings > Secrets and variables > Actions."
+            exit 1
+          fi
       - name: Verify Toolkit authorization
         run: yes | cdf auth verify
       - name: Build Toolkit configurations
