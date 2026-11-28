@@ -32,7 +32,7 @@ jobs:
       run:
         working-directory: integrated-supply-chain-training/integrated-supply-chain-training-main
     env:
-      # Configure these repository variables and secrets in GitHub.
+      # Configure these variables and secrets in the GitHub test/prod environments.
       CDF_PROJECT: "cdf-bootcamp-08-${{ matrix.environment }}"
       CDF_CLUSTER: westeurope-1
       IDP_TENANT_ID: 16e3985b-ebe8-4e24-9da4-933e21a9fc81
@@ -40,7 +40,7 @@ jobs:
       LOGIN_FLOW: client_credentials
       IDP_CLIENT_ID: ${{ vars.IDP_CLIENT_ID }}
       IDP_CLIENT_SECRET: ${{ secrets.IDP_CLIENT_SECRET }}
-      HIERARCHY_PATH_TRIGGER_CLIENT_ID: ${{ vars.HIERARCHY_PATH_TRIGGER_CLIENT_ID }}
+      HIERARCHY_PATH_TRIGGER_CLIENT_ID: ${{ vars.HIERARCHY_PATH_TRIGGER_CLIENT_ID || vars.IDP_CLIENT_ID }}
       IDP_WF_HIERARCHY_PATH_TRIGGER_SECRET: ${{ secrets.IDP_WF_HIERARCHY_PATH_TRIGGER_SECRET }}
     steps:
       - uses: actions/checkout@v4
