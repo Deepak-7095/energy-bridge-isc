@@ -21,6 +21,7 @@ jobs:
   build-modules:
     name: Build & Deploy
     runs-on: ubuntu-latest
+    environment: ${{ matrix.environment }}
     container:
       image: cognite/toolkit:0.8.191
     strategy:
